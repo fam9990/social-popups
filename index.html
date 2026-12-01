@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AJEA BEAN — Social Pop-Ups</title>
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: transparent;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #card {
+    position: fixed;
+    left: 18px; bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(8, 8, 12, 0.88);
+    border-radius: 12px;
+    padding: 10px 16px 10px 10px;
+    box-shadow: 0 10px 34px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(26px) scale(0.95);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  #card.show { opacity: 1; transform: translateY(0) scale(1); }
+  #icon {
+    width: 40px; height: 40px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex: 0 0 auto;
+  }
+  #icon svg { width: 24px; height: 24px; display: block; }
+  #icon .k {
+    font-size: 26px; font-weight: 900; color: #000; line-height: 1;
+  }
+  #plat {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+  #handle {
+    font-size: 20px; font-weight: 900; color: #ffffff; line-height: 1.1;
+  }
+  #cta { font-size: 12px; font-weight: 600; color: #dddddd; }
+</style>
+</head>
+<body>
+<div id="card">
+  <div id="icon"></div>
+  <div>
+    <div id="plat"></div>
+    <div id="handle"></div>
+    <div id="cta"></div>
+  </div>
+</div>
+<script>
+  var slides = [
+    {
+      name: "Twitch", handle: "ajea_bean", cta: "Follow the stream",
+      color: "#9146FF",
+      icon: '<svg viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 0 1 1 1v9.2a1 1 0 0 1-.3.7L15 18.6a1 1 0 0 1-.7.3H11l-2.6 2.6A.6.6 0 0 1 7.6 21v-2.1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#ffffff"/><rect x="8" y="7" width="2.2" height="5.5" fill="#9146FF"/><rect x="13.8" y="7" width="2.2" height="5.5" fill="#9146FF"/></svg>'
+    },
+    {
+      name: "Kick", handle: "unclean_soap", cta: "Follow the stream",
+      color: "#00E701",
+      icon: '<span class="k">K</span>'
+    },
+    {
+      name: "YouTube", handle: "@ajeabean", cta: "Subscribe — AJEA BEAN",
+      color: "#FF0000",
+      icon: '<svg viewBox="0 0 24 24"><path d="M9.5 7.8v8.4c0 .9 1 1.5 1.8 1L19 13a1.15 1.15 0 0 0 0-2L11.3 6.9c-.8-.5-1.8 0-1.8.9z" fill="#ffffff"/></svg>'
+    }
+  ];
+  var i = 0;
+  var card = document.getElementById('card');
+  var icon = document.getElementById('icon');
+  var plat = document.getElementById('plat');
+  var handle = document.getElementById('handle');
+  var cta = document.getElementById('cta');
+
+  function show() {
+    var s = slides[i];
+    icon.style.background = s.color;
+    icon.innerHTML = s.icon;
+    plat.textContent = s.name;
+    plat.style.color = s.color;
+    handle.textContent = s.handle;
+    cta.textContent = s.cta;
+    card.classList.add('show');
+    setTimeout(function () { card.classList.remove('show'); }, 14600);
+    i = (i + 1) % slides.length;
+  }
+  show();
+  setInterval(show, 15000);
+</script>
+</body>
+</html>
