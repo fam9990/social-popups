@@ -19,10 +19,11 @@
     padding: 7px 9px 7px 7px;
     box-shadow: 0 10px 34px rgba(0,0,0,0.5);
     opacity: 0;
-    transform: translateY(26px) scale(0.95);
+    transform-origin: left bottom;
+    transform: translateY(26px) scale(0.475);
     transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
   }
-  #card.show { opacity: 1; transform: translateY(0) scale(1); }
+  #card.show { opacity: 1; transform: translateY(0) scale(0.5); }
   #icon {
     width: 30px; height: 30px;
     border-radius: 7px;
